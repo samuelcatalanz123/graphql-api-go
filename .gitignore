@@ -1,0 +1,3 @@
+/graphql-api-go
+*.test
+.DS_Store
