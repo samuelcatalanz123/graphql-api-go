@@ -44,3 +44,22 @@ func TestBookByID(t *testing.T) {
 		t.Errorf("esperaba el libro id 2 en %s", data)
 	}
 }
+
+// TestBookNoEncontrado comprueba que pedir un id inexistente NO da error,
+// sino que devuelve el libro como null (vacío). Probar los casos límite
+// es lo que distingue a un buen test.
+func TestBookNoEncontrado(t *testing.T) {
+	schema, _ := NewSchema()
+	r := graphql.Do(graphql.Params{
+		Schema:        schema,
+		RequestString: `{ book(id: 999) { title } }`,
+	})
+	if len(r.Errors) > 0 {
+		t.Fatalf("no esperaba errores, obtuve: %v", r.Errors)
+	}
+
+	data := r.Data.(map[string]interface{})
+	if data["book"] != nil {
+		t.Errorf("esperaba book == null para un id inexistente, obtuve %v", data["book"])
+	}
+}
