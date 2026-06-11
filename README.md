@@ -1,5 +1,9 @@
 # API GraphQL — Biblioteca (Go)
 
+[![CI](https://github.com/samuelcatalanz123/graphql-api-go/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelcatalanz123/graphql-api-go/actions/workflows/ci.yml)
+![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 Una API **GraphQL** de una biblioteca de libros, hecha en **Go**. A diferencia de
 una API REST, el cliente pide **exactamente los campos que necesita** desde una
 sola dirección (`/graphql`). Incluye un **playground** interactivo en el navegador.
